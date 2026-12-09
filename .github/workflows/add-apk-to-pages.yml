@@ -14,16 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download the 1.0 release asset
-        run: curl -sSL -o StickerStudio-1.0.apk https://github.com/sayedibrahem601/sticker-studio/releases/download/v1.0/StickerStudio-1.0.apk
+      - name: Download the 1.1 release asset
+        run: curl -sSL -o StickerStudio-1.1.apk https://github.com/sayedibrahem601/sticker-studio/releases/download/v1.1/StickerStudio-1.1.apk
       - name: Check it is the build we signed
         run: |
-          ls -l StickerStudio-1.0.apk
-          echo "4cc4394fdb36af41b5d089bb85bea4850c5647bf99b2423f2c299035f8b664ba  StickerStudio-1.0.apk" | sha256sum -c -
+          ls -l StickerStudio-1.1.apk
+          echo "bb1fcdc5ef1aea5f420907d35a40e026f33efaec0869853cc46a4f490fc39184  StickerStudio-1.1.apk" | sha256sum -c -
       - name: Commit it to the site root
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add StickerStudio-1.0.apk
-          git commit -m "Serve the 1.0 APK from the site root"
+          git rm -q --ignore-unmatch StickerStudio-1.0.apk || true
+          git add StickerStudio-1.1.apk
+          git commit -m "Serve the 1.1 APK from the site root"
           git push
